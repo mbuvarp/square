@@ -1,11 +1,15 @@
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use clap::Parser;
-use dialoguer::{theme::ColorfulTheme, Select};
+use dialoguer::{Select, theme::ColorfulTheme};
 use image::GenericImageView;
 use std::path::{Path, PathBuf};
 
 #[derive(Parser, Debug)]
-#[command(name = "square", version, about = "Interactively crop an image to a square")]
+#[command(
+    name = "square",
+    version,
+    about = "Interactively crop an image to a square"
+)]
 struct Args {
     /// Input image file
     input: PathBuf,
@@ -49,7 +53,10 @@ fn run() -> Result<()> {
 
     // Already square?
     if w == h {
-        println!("This image is already a square ({}x{}). Nothing to do.", w, h);
+        println!(
+            "This image is already a square ({}x{}). Nothing to do.",
+            w, h
+        );
         return Ok(());
     }
 
@@ -133,9 +140,9 @@ fn prompt_crop(w: u32, h: u32) -> Result<(u32, u32, u32)> {
             .interact()?;
 
         let (x, y, size) = match choice {
-            0 => (diff, 0, h),  // remove left
-            1 => (0, 0, h),     // remove right
-            2 => (half, 0, h),  // split both
+            0 => (diff, 0, h), // remove left
+            1 => (0, 0, h),    // remove right
+            2 => (half, 0, h), // split both
             _ => unreachable!(),
         };
 
@@ -160,9 +167,9 @@ fn prompt_crop(w: u32, h: u32) -> Result<(u32, u32, u32)> {
             .interact()?;
 
         let (x, y, size) = match choice {
-            0 => (0, diff, w),  // remove top
-            1 => (0, 0, w),     // remove bottom
-            2 => (0, half, w),  // split both
+            0 => (0, diff, w), // remove top
+            1 => (0, 0, w),    // remove bottom
+            2 => (0, half, w), // split both
             _ => unreachable!(),
         };
 

@@ -65,7 +65,7 @@ fn run() -> Result<()> {
 
     // Compute crop parameters and ask user
     let (x, y, size) = if args.center {
-        center_crop(w, h)
+        square::center_crop(w, h)
     } else {
         prompt_crop(w, h)?
     };
@@ -105,16 +105,6 @@ fn decide_output_path(args: &Args) -> Result<PathBuf> {
         .to_string_lossy();
 
     Ok(parent.join(format!("square-{}", filename)))
-}
-
-fn center_crop(w: u32, h: u32) -> (u32, u32, u32) {
-    if w > h {
-        let diff = w - h;
-        (diff / 2, 0, h)
-    } else {
-        let diff = h - w;
-        (0, diff / 2, w)
-    }
 }
 
 fn prompt_crop(w: u32, h: u32) -> Result<(u32, u32, u32)> {

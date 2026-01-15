@@ -266,14 +266,26 @@ export component AppWindow inherits Window {
             width: parent.width;
             background: #1b1b1b;
 
-            CheckBox {
-                text: "Replace original image";
-                checked <=> root.replace_original;
-                enabled: root.replace_enabled;
-                x: 16px;
+            HorizontalLayout {
+                x: parent.width - 188px - 16px - 240px;
                 y: 10px;
-                width: parent.width - 220px;
+                width: 240px;
                 height: 36px;
+                spacing: 8px;
+                alignment: center;
+
+                Text {
+                    text: "Replace original image";
+                    height: parent.height;
+                    vertical-alignment: center;
+                    color: #ffffff;
+                }
+
+                CheckBox {
+                    text: "";
+                    checked <=> root.replace_original;
+                    enabled: root.replace_enabled;
+                }
             }
 
             Button {

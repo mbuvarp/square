@@ -16,3 +16,5 @@ pub fn center_crop(w: u32, h: u32) -> (u32, u32, u32) {
         (0, diff / 2, w)
     }
 }
+
+pub mod gui;

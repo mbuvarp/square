@@ -3,6 +3,7 @@ use clap::Parser;
 use dialoguer::{Select, theme::ColorfulTheme};
 use image::GenericImageView;
 use std::path::{Path, PathBuf};
+use square::gui::run_interactive_crop;
 
 #[derive(Parser, Debug)]
 #[command(
@@ -25,6 +26,10 @@ struct Args {
     /// Center crop (no prompts)
     #[arg(short, long)]
     center: bool,
+
+    /// Interactive crop using the GUI
+    #[arg(long)]
+    interactive: bool,
 }
 
 fn main() {
@@ -64,7 +69,12 @@ fn run() -> Result<()> {
     let output_path = decide_output_path(&args)?;
 
     // Compute crop parameters and ask user
-    let (x, y, size) = if args.center {
+    let (x, y, size) = if args.interactive {
+        match run_interactive_crop(&args.input)? {
+            Some(selection) => (selection.x, selection.y, selection.size),
+            None => return Ok(()),
+        }
+    } else if args.center {
         square::center_crop(w, h)
     } else {
         prompt_crop(w, h)?

@@ -14,9 +14,9 @@ export component AppWindow inherits Window {
         let scale_h = available_h / image_native_h;
         min(scale_w, scale_h);
     }
-    in-out property <length> crop_x: 40px;
-    in-out property <length> crop_y: 40px;
-    in-out property <length> crop_size: 240px;
+    in-out property <length> crop_x: image_x + (image_w - crop_size) / 2;
+    in-out property <length> crop_y: image_y + (image_h - crop_size) / 2;
+    in-out property <length> crop_size: min(image_w / 1px, image_h / 1px) * 1px;
 
     title: "Square";
 

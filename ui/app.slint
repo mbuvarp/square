@@ -1,0 +1,98 @@
+export component AppWindow inherits Window {
+    in property <image> source;
+    in property <int> image_native_w: 1;
+    in property <int> image_native_h: 1;
+
+    out property <length> image_x: (root.width - image_w) / 2;
+    out property <length> image_y: (root.height - image_h) / 2;
+    out property <length> image_w: image_native_w * image_scale * 1px;
+    out property <length> image_h: image_native_h * image_scale * 1px;
+    out property <float> image_scale: {
+        let available_w = root.width / 1px;
+        let available_h = root.height / 1px;
+        let scale_w = available_w / image_native_w;
+        let scale_h = available_h / image_native_h;
+        min(scale_w, scale_h);
+    }
+    in-out property <length> crop_x: 40px;
+    in-out property <length> crop_y: 40px;
+    in-out property <length> crop_size: 240px;
+
+    title: "Square";
+
+    Rectangle {
+        width: parent.width;
+        height: parent.height;
+        background: #121212;
+
+        Image {
+            source: root.source;
+            width: parent.width;
+            height: parent.height;
+            image-fit: contain;
+        }
+
+        Rectangle {
+            x: crop_x;
+            y: crop_y;
+            width: crop_size;
+            height: crop_size;
+            background: transparent;
+
+            Rectangle {
+                x: 0px;
+                y: 0px;
+                width: parent.width;
+                height: 3px;
+                background: #4da3ff;
+                drop-shadow-blur: 4px;
+                drop-shadow-offset-x: 0px;
+                drop-shadow-offset-y: -2px;
+                drop-shadow-color: #00000066;
+            }
+
+            Rectangle {
+                x: 0px;
+                y: parent.height - 3px;
+                width: parent.width;
+                height: 3px;
+                background: #4da3ff;
+                drop-shadow-blur: 4px;
+                drop-shadow-offset-x: 0px;
+                drop-shadow-offset-y: 2px;
+                drop-shadow-color: #00000066;
+            }
+
+            Rectangle {
+                x: 0px;
+                y: 0px;
+                width: 3px;
+                height: parent.height;
+                background: #4da3ff;
+                drop-shadow-blur: 4px;
+                drop-shadow-offset-x: -2px;
+                drop-shadow-offset-y: 0px;
+                drop-shadow-color: #00000066;
+            }
+
+            Rectangle {
+                x: parent.width - 3px;
+                y: 0px;
+                width: 3px;
+                height: parent.height;
+                background: #4da3ff;
+                drop-shadow-blur: 4px;
+                drop-shadow-offset-x: 2px;
+                drop-shadow-offset-y: 0px;
+                drop-shadow-color: #00000066;
+            }
+        }
+
+        Rectangle {
+            y: parent.height - 56px;
+            height: 56px;
+            width: parent.width;
+            background: #1b1b1b;
+        }
+    }
+}

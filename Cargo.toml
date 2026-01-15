@@ -8,3 +8,8 @@ clap = { version = "4", features = ["derive"] }
 dialoguer = "0.11"
 image = "0.25"
 anyhow = "1"
+slint = "1"
+display-info = "0.5"
+
+[build-dependencies]
+slint-build = "1"

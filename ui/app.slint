@@ -19,6 +19,14 @@ export component AppWindow inherits Window {
 
     callback confirm();
     callback cancel();
+
+    property <bool> drag_active: false;
+    property <length> drag_offset_x: 0px;
+    property <length> drag_offset_y: 0px;
+
+    function clamp_len(value: length, min_value: length, max_value: length) -> length {
+        max(min(value, max_value), min_value)
+    }
     in-out property <length> crop_x: image_x + (image_w - crop_size) / 2;
     in-out property <length> crop_y: image_y + (image_h - crop_size) / 2;
     in-out property <length> crop_size: min(image_w / 1px, image_h / 1px) * 1px;
@@ -35,6 +43,44 @@ export component AppWindow inherits Window {
             width: parent.width;
             height: parent.height;
             image-fit: contain;
+        }
+
+        TouchArea {
+            x: root.image_x;
+            y: root.image_y;
+            width: root.image_w;
+            height: root.image_h;
+
+            pointer-event(event) => {
+                if (event.button != PointerEventButton.left) {
+                    return;
+                }
+
+                if (event.kind == PointerEventKind.down) {
+                    let local_crop_x = root.crop_x - root.image_x;
+                    let local_crop_y = root.crop_y - root.image_y;
+                    if (self.mouse-x >= local_crop_x && self.mouse-x <= local_crop_x + root.crop_size &&
+                        self.mouse-y >= local_crop_y && self.mouse-y <= local_crop_y + root.crop_size) {
+                        root.drag_active = true;
+                        root.drag_offset_x = self.mouse-x - local_crop_x;
+                        root.drag_offset_y = self.mouse-y - local_crop_y;
+                    }
+                } else if (event.kind == PointerEventKind.up || event.kind == PointerEventKind.cancel) {
+                    root.drag_active = false;
+                }
+            }
+
+            moved => {
+                if (!root.drag_active) {
+                    return;
+                }
+                let new_local_x = self.mouse-x - root.drag_offset_x;
+                let new_local_y = self.mouse-y - root.drag_offset_y;
+                let max_x = root.image_w - root.crop_size;
+                let max_y = root.image_h - root.crop_size;
+                root.crop_x = root.image_x + root.clamp_len(new_local_x, 0px, max_x);
+                root.crop_y = root.image_y + root.clamp_len(new_local_y, 0px, max_y);
+            }
         }
 
         Rectangle {

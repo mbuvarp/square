@@ -24,6 +24,10 @@ export component AppWindow inherits Window {
     property <length> drag_offset_x: 0px;
     property <length> drag_offset_y: 0px;
     property <length> handle_size: 12px;
+    property <length> min_crop_size: 32px;
+    property <int> resize_mode: 0;
+    property <length> resize_anchor_x: 0px;
+    property <length> resize_anchor_y: 0px;
 
     function clamp_len(value: length, min_value: length, max_value: length) -> length {
         max(min(value, max_value), min_value)
@@ -60,6 +64,39 @@ export component AppWindow inherits Window {
                 if (event.kind == PointerEventKind.down) {
                     let local_crop_x = root.crop_x - root.image_x;
                     let local_crop_y = root.crop_y - root.image_y;
+                    let handle_hit = root.handle_size;
+                    if (self.mouse-x >= local_crop_x - handle_hit && self.mouse-x <= local_crop_x + handle_hit &&
+                        self.mouse-y >= local_crop_y - handle_hit && self.mouse-y <= local_crop_y + handle_hit) {
+                        root.resize_mode = 1;
+                        root.resize_anchor_x = local_crop_x + root.crop_size;
+                        root.resize_anchor_y = local_crop_y + root.crop_size;
+                        root.drag_active = false;
+                        return;
+                    }
+                    if (self.mouse-x >= local_crop_x + root.crop_size - handle_hit && self.mouse-x <= local_crop_x + root.crop_size + handle_hit &&
+                        self.mouse-y >= local_crop_y - handle_hit && self.mouse-y <= local_crop_y + handle_hit) {
+                        root.resize_mode = 2;
+                        root.resize_anchor_x = local_crop_x;
+                        root.resize_anchor_y = local_crop_y + root.crop_size;
+                        root.drag_active = false;
+                        return;
+                    }
+                    if (self.mouse-x >= local_crop_x - handle_hit && self.mouse-x <= local_crop_x + handle_hit &&
+                        self.mouse-y >= local_crop_y + root.crop_size - handle_hit && self.mouse-y <= local_crop_y + root.crop_size + handle_hit) {
+                        root.resize_mode = 3;
+                        root.resize_anchor_x = local_crop_x + root.crop_size;
+                        root.resize_anchor_y = local_crop_y;
+                        root.drag_active = false;
+                        return;
+                    }
+                    if (self.mouse-x >= local_crop_x + root.crop_size - handle_hit && self.mouse-x <= local_crop_x + root.crop_size + handle_hit &&
+                        self.mouse-y >= local_crop_y + root.crop_size - handle_hit && self.mouse-y <= local_crop_y + root.crop_size + handle_hit) {
+                        root.resize_mode = 4;
+                        root.resize_anchor_x = local_crop_x;
+                        root.resize_anchor_y = local_crop_y;
+                        root.drag_active = false;
+                        return;
+                    }
                     if (self.mouse-x >= local_crop_x && self.mouse-x <= local_crop_x + root.crop_size &&
                         self.mouse-y >= local_crop_y && self.mouse-y <= local_crop_y + root.crop_size) {
                         root.drag_active = true;
@@ -68,10 +105,49 @@ export component AppWindow inherits Window {
                     }
                 } else if (event.kind == PointerEventKind.up || event.kind == PointerEventKind.cancel) {
                     root.drag_active = false;
+                    root.resize_mode = 0;
                 }
             }
 
             moved => {
+                if (root.resize_mode != 0) {
+                    let px = self.mouse-x;
+                    let py = self.mouse-y;
+                    let ax = root.resize_anchor_x;
+                    let ay = root.resize_anchor_y;
+                    let raw_size = 0px;
+                    let max_size = 0px;
+                    if (root.resize_mode == 1) {
+                        raw_size = max(ax - px, ay - py);
+                        max_size = min(ax, ay);
+                        let size = root.clamp_len(raw_size, min(root.min_crop_size, max_size), max_size);
+                        root.crop_size = size;
+                        root.crop_x = root.image_x + (ax - size);
+                        root.crop_y = root.image_y + (ay - size);
+                    } else if (root.resize_mode == 2) {
+                        raw_size = max(px - ax, ay - py);
+                        max_size = min(root.image_w - ax, ay);
+                        let size = root.clamp_len(raw_size, min(root.min_crop_size, max_size), max_size);
+                        root.crop_size = size;
+                        root.crop_x = root.image_x + ax;
+                        root.crop_y = root.image_y + (ay - size);
+                    } else if (root.resize_mode == 3) {
+                        raw_size = max(ax - px, py - ay);
+                        max_size = min(ax, root.image_h - ay);
+                        let size = root.clamp_len(raw_size, min(root.min_crop_size, max_size), max_size);
+                        root.crop_size = size;
+                        root.crop_x = root.image_x + (ax - size);
+                        root.crop_y = root.image_y + ay;
+                    } else if (root.resize_mode == 4) {
+                        raw_size = max(px - ax, py - ay);
+                        max_size = min(root.image_w - ax, root.image_h - ay);
+                        let size = root.clamp_len(raw_size, min(root.min_crop_size, max_size), max_size);
+                        root.crop_size = size;
+                        root.crop_x = root.image_x + ax;
+                        root.crop_y = root.image_y + ay;
+                    }
+                    return;
+                }
                 if (!root.drag_active) {
                     return;
                 }

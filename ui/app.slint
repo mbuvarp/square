@@ -1,3 +1,5 @@
+import { Button } from "std-widgets.slint";
+
 export component AppWindow inherits Window {
     in property <image> source;
     in property <int> image_native_w: 1;
@@ -14,6 +16,9 @@ export component AppWindow inherits Window {
         let scale_h = available_h / image_native_h;
         min(scale_w, scale_h);
     }
+
+    callback confirm();
+    callback cancel();
     in-out property <length> crop_x: image_x + (image_w - crop_size) / 2;
     in-out property <length> crop_y: image_y + (image_h - crop_size) / 2;
     in-out property <length> crop_size: min(image_w / 1px, image_h / 1px) * 1px;
@@ -93,6 +98,28 @@ export component AppWindow inherits Window {
             height: 56px;
             width: parent.width;
             background: #1b1b1b;
+
+            Button {
+                text: "Cancel";
+                x: parent.width - 188px;
+                y: 10px;
+                width: 80px;
+                height: 36px;
+                clicked => {
+                    root.cancel();
+                }
+            }
+
+            Button {
+                text: "Crop";
+                x: parent.width - 96px;
+                y: 10px;
+                width: 80px;
+                height: 36px;
+                clicked => {
+                    root.confirm();
+                }
+            }
         }
     }
 }

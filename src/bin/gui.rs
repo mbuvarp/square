@@ -1,6 +1,8 @@
 use anyhow::{Context, Result, bail};
 use display_info::DisplayInfo;
+use std::cell::Cell;
 use std::path::PathBuf;
+use std::rc::Rc;
 
 slint::include_modules!();
 
@@ -25,9 +27,35 @@ fn main() -> Result<()> {
     ui.set_image_native_w(img_w as i32);
     ui.set_image_native_h(img_h as i32);
     ui.set_source(image);
+    wire_confirm_cancel(&ui);
     ui.run()?;
 
     Ok(())
+}
+
+fn wire_confirm_cancel(ui: &AppWindow) {
+    let confirmed = Rc::new(Cell::new(false));
+    let confirmed_handle = Rc::clone(&confirmed);
+    let ui_handle = ui.as_weak();
+
+    ui.on_confirm(move || {
+        confirmed_handle.set(true);
+        if let Some(ui) = ui_handle.upgrade() {
+            let _ = ui.window().hide();
+        }
+    });
+
+    let ui_handle = ui.as_weak();
+    ui.on_cancel(move || {
+        if let Some(ui) = ui_handle.upgrade() {
+            let _ = ui.window().hide();
+        }
+    });
+
+    ui.window().on_close_requested(move || {
+        confirmed.set(false);
+        slint::CloseRequestResponse::HideWindow
+    });
 }
 
 fn compute_window_size(img_w: u32, img_h: u32) -> slint::PhysicalSize {

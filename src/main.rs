@@ -65,20 +65,28 @@ fn run() -> Result<()> {
         return Ok(());
     }
 
-    // Decide output path
-    let output_path = decide_output_path(&args)?;
-
     // Compute crop parameters and ask user
-    let (x, y, size) = if args.interactive {
-        match run_interactive_crop(&args.input)? {
-            Some(selection) => (selection.x, selection.y, selection.size),
+    let (x, y, size, replace_original) = if args.interactive {
+        let replace_enabled = !args.replace && args.output.is_none();
+        match run_interactive_crop(&args.input, args.replace, replace_enabled)? {
+            Some(selection) => (
+                selection.x,
+                selection.y,
+                selection.size,
+                selection.replace_original,
+            ),
             None => return Ok(()),
         }
     } else if args.center {
-        square::center_crop(w, h)
+        let (x, y, size) = square::center_crop(w, h);
+        (x, y, size, args.replace)
     } else {
-        prompt_crop(w, h)?
+        let (x, y, size) = prompt_crop(w, h)?;
+        (x, y, size, args.replace)
     };
+
+    // Decide output path
+    let output_path = decide_output_path(&args, replace_original)?;
 
     // Crop and save
     let cropped = img.crop_imm(x, y, size, size);
@@ -97,8 +105,8 @@ fn run() -> Result<()> {
     Ok(())
 }
 
-fn decide_output_path(args: &Args) -> Result<PathBuf> {
-    if args.replace {
+fn decide_output_path(args: &Args, replace: bool) -> Result<PathBuf> {
+    if replace {
         return Ok(args.input.clone());
     }
 

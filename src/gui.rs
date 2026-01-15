@@ -11,9 +11,14 @@ pub struct CropSelection {
     pub x: u32,
     pub y: u32,
     pub size: u32,
+    pub replace_original: bool,
 }
 
-pub fn run_interactive_crop(path: &Path) -> Result<Option<CropSelection>> {
+pub fn run_interactive_crop(
+    path: &Path,
+    replace_default: bool,
+    replace_enabled: bool,
+) -> Result<Option<CropSelection>> {
     if !path.exists() {
         bail!("Input file does not exist: {}", path.display());
     }
@@ -28,6 +33,8 @@ pub fn run_interactive_crop(path: &Path) -> Result<Option<CropSelection>> {
     ui.window().set_size(compute_window_size(img_w, img_h));
     ui.set_image_native_w(img_w as i32);
     ui.set_image_native_h(img_h as i32);
+    ui.set_replace_original(replace_default);
+    ui.set_replace_enabled(replace_enabled);
     ui.set_source(image);
 
     let selection = Rc::new(RefCell::new(None));
@@ -48,7 +55,8 @@ fn wire_confirm_cancel(
 
     ui.on_confirm(move || {
         if let Some(ui) = ui_handle.upgrade() {
-            if let Some(result) = compute_crop_selection(&ui, img_w, img_h) {
+            if let Some(mut result) = compute_crop_selection(&ui, img_w, img_h) {
+                result.replace_original = ui.get_replace_original();
                 *selection_on_confirm.borrow_mut() = Some(result);
             }
         }
@@ -107,6 +115,7 @@ fn compute_crop_selection(ui: &AppWindow, img_w: u32, img_h: u32) -> Option<Crop
         x: x as u32,
         y: y as u32,
         size: size as u32,
+        replace_original: false,
     })
 }
 

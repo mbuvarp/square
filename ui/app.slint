@@ -1,9 +1,11 @@
-import { Button } from "std-widgets.slint";
+import { Button, CheckBox } from "std-widgets.slint";
 
 export component AppWindow inherits Window {
     in property <image> source;
     in property <int> image_native_w: 1;
     in property <int> image_native_h: 1;
+    in-out property <bool> replace_original: false;
+    in property <bool> replace_enabled: true;
 
     out property <length> image_x: (root.width - image_w) / 2;
     out property <length> image_y: (root.height - image_h) / 2;
@@ -263,6 +265,16 @@ export component AppWindow inherits Window {
             height: 56px;
             width: parent.width;
             background: #1b1b1b;
+
+            CheckBox {
+                text: "Replace original image";
+                checked <=> root.replace_original;
+                enabled: root.replace_enabled;
+                x: 16px;
+                y: 10px;
+                width: parent.width - 220px;
+                height: 36px;
+            }
 
             Button {
                 text: "Cancel";

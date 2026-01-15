@@ -7,7 +7,7 @@ fn main() -> Result<()> {
         .map(PathBuf::from)
         .context("Usage: square-gui <image>")?;
 
-    let _ = square::gui::run_interactive_crop(&path)?;
+    let _ = square::gui::run_interactive_crop(&path, false, true)?;
 
     Ok(())
 }

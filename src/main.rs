@@ -114,15 +114,30 @@ fn decide_output_path(args: &Args, replace: bool) -> Result<PathBuf> {
         return Ok(out.clone());
     }
 
-    // Default: square-<original-filename> in same directory
-    let parent = args.input.parent().unwrap_or_else(|| Path::new("."));
-    let filename = args
-        .input
+    default_output_path(&args.input)
+}
+
+fn default_output_path(input: &Path) -> Result<PathBuf> {
+    let parent = input.parent().unwrap_or_else(|| Path::new("."));
+    let filename = input
         .file_name()
         .context("Input path has no filename")?
-        .to_string_lossy();
+        .to_string_lossy()
+        .into_owned();
 
-    Ok(parent.join(format!("square-{}", filename)))
+    let base = parent.join(format!("square-{}", filename));
+    if !base.exists() {
+        return Ok(base);
+    }
+
+    let mut index = 1u32;
+    loop {
+        let candidate = parent.join(format!("square{}-{}", index, filename));
+        if !candidate.exists() {
+            return Ok(candidate);
+        }
+        index = index.saturating_add(1);
+    }
 }
 
 fn prompt_crop(w: u32, h: u32) -> Result<(u32, u32, u32)> {

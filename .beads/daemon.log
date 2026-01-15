@@ -1,0 +1,24 @@
+time=2026-01-15T12:29:30.550+01:00 level=INFO msg="Daemon started (interval: %v, auto-commit: %v, auto-push: %v)" !BADKEY=5s !BADKEY=false !BADKEY=false
+time=2026-01-15T12:29:30.550+01:00 level=INFO msg="using database" path=/Users/magnus/Documents/progging/misc/square/.beads/beads.db
+time=2026-01-15T12:29:30.558+01:00 level=INFO msg="database opened" path=/Users/magnus/Documents/progging/misc/square/.beads/beads.db freshness_checking=true
+time=2026-01-15T12:29:30.558+01:00 level=INFO msg="upgrading .beads/.gitignore"
+time=2026-01-15T12:29:30.558+01:00 level=WARN msg="failed to upgrade .gitignore" error="open .beads/.gitignore: no such file or directory"
+time=2026-01-15T12:29:30.581+01:00 level=INFO msg="Repository fingerprint validated: %s" !BADKEY=9035ffe8
+time=2026-01-15T12:29:30.582+01:00 level=INFO msg="starting RPC server" socket=/Users/magnus/Documents/progging/misc/square/.beads/bd.sock
+time=2026-01-15T12:29:30.582+01:00 level=ERROR msg="RPC server error" error="failed to initialize RPC listener: listen unix /Users/magnus/Documents/progging/misc/square/.beads/bd.sock: bind: operation not permitted"
+time=2026-01-15T12:29:30.582+01:00 level=ERROR msg="RPC server failed to start" error="failed to initialize RPC listener: listen unix /Users/magnus/Documents/progging/misc/square/.beads/bd.sock: bind: operation not permitted"
+time=2026-01-15T12:59:01.006+01:00 level=INFO msg="Daemon started (interval: %v, auto-commit: %v, auto-push: %v)" !BADKEY=5s !BADKEY=false !BADKEY=false
+time=2026-01-15T12:59:01.006+01:00 level=INFO msg="using database" path=/Users/magnus/Documents/progging/misc/square/.beads/beads.db
+time=2026-01-15T12:59:01.013+01:00 level=INFO msg="database opened" path=/Users/magnus/Documents/progging/misc/square/.beads/beads.db freshness_checking=true
+time=2026-01-15T12:59:01.013+01:00 level=INFO msg="upgrading .beads/.gitignore"
+time=2026-01-15T12:59:01.013+01:00 level=WARN msg="failed to upgrade .gitignore" error="open .beads/.gitignore: no such file or directory"
+time=2026-01-15T12:59:01.018+01:00 level=ERROR msg="repository fingerprint validation failed" error="\nDATABASE MISMATCH DETECTED!\n\nThis database belongs to a different repository:\n  Database repo ID:  9035ffe8\n  Current repo ID:   ed764c96\n\nThis usually means:\n  1. You copied a .beads directory from another repo (don't do this!)\n  2. Git remote URL changed (run 'bd migrate --update-repo-id')\n  3. Database corruption\n  4. bd was upgraded and URL canonicalization changed\n\n⚠️  CRITICAL: This mismatch can cause beads to incorrectly delete issues during sync!\n   The git-history-backfill mechanism may treat your local issues as deleted\n   because they don't exist in the remote repository's history.\n\nSolutions:\n  - If remote URL changed: bd migrate --update-repo-id\n  - If bd was upgraded: bd migrate --update-repo-id\n  - If wrong database: rm -rf .beads && bd init\n  - If correct database: BEADS_IGNORE_REPO_MISMATCH=1 bd daemon\n    (Warning: This can cause data corruption and unwanted deletions across clones!)\n"
+time=2026-01-15T12:59:50.455+01:00 level=INFO msg="Daemon started (interval: %v, auto-commit: %v, auto-push: %v)" !BADKEY=5s !BADKEY=false !BADKEY=false
+time=2026-01-15T12:59:50.455+01:00 level=INFO msg="using database" path=/Users/magnus/Documents/progging/misc/square/.beads/beads.db
+time=2026-01-15T12:59:50.463+01:00 level=INFO msg="database opened" path=/Users/magnus/Documents/progging/misc/square/.beads/beads.db freshness_checking=true
+time=2026-01-15T12:59:50.463+01:00 level=INFO msg="upgrading .beads/.gitignore"
+time=2026-01-15T12:59:50.463+01:00 level=WARN msg="failed to upgrade .gitignore" error="open .beads/.gitignore: no such file or directory"
+time=2026-01-15T12:59:50.486+01:00 level=INFO msg="Repository fingerprint validated: %s" !BADKEY=9035ffe8
+time=2026-01-15T12:59:50.486+01:00 level=INFO msg="starting RPC server" socket=/Users/magnus/Documents/progging/misc/square/.beads/bd.sock
+time=2026-01-15T12:59:50.486+01:00 level=ERROR msg="RPC server error" error="failed to initialize RPC listener: listen unix /Users/magnus/Documents/progging/misc/square/.beads/bd.sock: bind: operation not permitted"
+time=2026-01-15T12:59:50.486+01:00 level=ERROR msg="RPC server failed to start" error="failed to initialize RPC listener: listen unix /Users/magnus/Documents/progging/misc/square/.beads/bd.sock: bind: operation not permitted"

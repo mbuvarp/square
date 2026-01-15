@@ -23,6 +23,7 @@ export component AppWindow inherits Window {
     property <bool> drag_active: false;
     property <length> drag_offset_x: 0px;
     property <length> drag_offset_y: 0px;
+    property <length> handle_size: 12px;
 
     function clamp_len(value: length, min_value: length, max_value: length) -> length {
         max(min(value, max_value), min_value)
@@ -136,6 +137,50 @@ export component AppWindow inherits Window {
                 drop-shadow-offset-x: 2px;
                 drop-shadow-offset-y: 0px;
                 drop-shadow-color: #00000066;
+            }
+
+            Rectangle {
+                x: -root.handle_size / 2;
+                y: -root.handle_size / 2;
+                width: root.handle_size;
+                height: root.handle_size;
+                background: #ffffff;
+                border-radius: 2px;
+                border-width: 1px;
+                border-color: #4da3ff;
+            }
+
+            Rectangle {
+                x: parent.width - root.handle_size / 2;
+                y: -root.handle_size / 2;
+                width: root.handle_size;
+                height: root.handle_size;
+                background: #ffffff;
+                border-radius: 2px;
+                border-width: 1px;
+                border-color: #4da3ff;
+            }
+
+            Rectangle {
+                x: -root.handle_size / 2;
+                y: parent.height - root.handle_size / 2;
+                width: root.handle_size;
+                height: root.handle_size;
+                background: #ffffff;
+                border-radius: 2px;
+                border-width: 1px;
+                border-color: #4da3ff;
+            }
+
+            Rectangle {
+                x: parent.width - root.handle_size / 2;
+                y: parent.height - root.handle_size / 2;
+                width: root.handle_size;
+                height: root.handle_size;
+                background: #ffffff;
+                border-radius: 2px;
+                border-width: 1px;
+                border-color: #4da3ff;
             }
         }
 

@@ -115,32 +115,30 @@ export component AppWindow inherits Window {
                     let py = self.mouse-y;
                     let ax = root.resize_anchor_x;
                     let ay = root.resize_anchor_y;
-                    let raw_size = 0px;
-                    let max_size = 0px;
                     if (root.resize_mode == 1) {
-                        raw_size = max(ax - px, ay - py);
-                        max_size = min(ax, ay);
+                        let raw_size = max(ax - px, ay - py);
+                        let max_size = min(ax, ay);
                         let size = root.clamp_len(raw_size, min(root.min_crop_size, max_size), max_size);
                         root.crop_size = size;
                         root.crop_x = root.image_x + (ax - size);
                         root.crop_y = root.image_y + (ay - size);
                     } else if (root.resize_mode == 2) {
-                        raw_size = max(px - ax, ay - py);
-                        max_size = min(root.image_w - ax, ay);
+                        let raw_size = max(px - ax, ay - py);
+                        let max_size = min(root.image_w - ax, ay);
                         let size = root.clamp_len(raw_size, min(root.min_crop_size, max_size), max_size);
                         root.crop_size = size;
                         root.crop_x = root.image_x + ax;
                         root.crop_y = root.image_y + (ay - size);
                     } else if (root.resize_mode == 3) {
-                        raw_size = max(ax - px, py - ay);
-                        max_size = min(ax, root.image_h - ay);
+                        let raw_size = max(ax - px, py - ay);
+                        let max_size = min(ax, root.image_h - ay);
                         let size = root.clamp_len(raw_size, min(root.min_crop_size, max_size), max_size);
                         root.crop_size = size;
                         root.crop_x = root.image_x + (ax - size);
                         root.crop_y = root.image_y + ay;
                     } else if (root.resize_mode == 4) {
-                        raw_size = max(px - ax, py - ay);
-                        max_size = min(root.image_w - ax, root.image_h - ay);
+                        let raw_size = max(px - ax, py - ay);
+                        let max_size = min(root.image_w - ax, root.image_h - ay);
                         let size = root.clamp_len(raw_size, min(root.min_crop_size, max_size), max_size);
                         root.crop_size = size;
                         root.crop_x = root.image_x + ax;
